@@ -1,0 +1,548 @@
+{
+  "headline": {
+    "model": "logistic_regression",
+    "test_auc": 0.6631,
+    "test_brier": 0.1254,
+    "test_brier_constant_baseline": 0.1338,
+    "test_ece": 0.0128,
+    "test_log_loss": 0.4113,
+    "test_noshow_rate": 0.1592,
+    "utility_gain_vs_no_overbooking_pct": 23.84,
+    "utility_gain_vs_flat_rule_pct": 3.85,
+    "utilization_no_overbooking": 0.8376,
+    "utilization_flat_rule": 0.949,
+    "utilization_model_optimizer": 0.9855,
+    "overtime_flat_rule": 0.4361,
+    "overtime_model_optimizer": 1.2547,
+    "model_vs_oracle_utility_pct": 99.92,
+    "reminders_budget8_prevented": {
+      "none": 0.0,
+      "random": 69.32,
+      "top_risk": 130.3,
+      "top_uplift": 136.77,
+      "oracle_uplift": 138.48
+    },
+    "uplift_corr_with_truth": 0.9748
+  },
+  "selection_validation": {
+    "logistic_regression": {
+      "valid_brier": 0.12665206033616683,
+      "valid_auc": 0.6710839511120016
+    },
+    "gbm_isotonic": {
+      "valid_brier": 0.12965364319939898,
+      "valid_auc": 0.6452304147465437
+    }
+  },
+  "rows": {
+    "train": 7488,
+    "valid": 1920,
+    "test": 3072,
+    "test_sessions": 256
+  },
+  "costs": {
+    "revenue": 100.0,
+    "overtime_cost": 120.0,
+    "idle_cost": 40.0,
+    "max_overtime": 3,
+    "turnaway_cost": 150.0
+  },
+  "flat_rule_extra": 2,
+  "test_metrics": {
+    "n": 3072,
+    "base_rate": 0.1591796875,
+    "auc": 0.6630683397105663,
+    "brier": 0.12535312248444944,
+    "brier_baseline_constant": 0.13384151458740234,
+    "log_loss": 0.4113010433154843,
+    "ece": 0.012767252112694319,
+    "calibration_curve": {
+      "mean_predicted": [
+        0.0600499128649328,
+        0.08370841772407317,
+        0.09941371728814268,
+        0.11400427188994118,
+        0.12940623083744443,
+        0.1462476213956948,
+        0.1665767521944597,
+        0.194874868587901,
+        0.2421009155553534,
+        0.3713351105781109
+      ],
+      "observed_rate": [
+        0.05844155844155844,
+        0.10097719869706841,
+        0.12052117263843648,
+        0.12052117263843648,
+        0.1237785016286645,
+        0.1237785016286645,
+        0.1498371335504886,
+        0.16938110749185667,
+        0.23452768729641693,
+        0.38961038961038963
+      ]
+    }
+  },
+  "overbooking_summary": [
+    {
+      "policy": "no_overbooking",
+      "sessions": 256,
+      "mean_extra": 0.0,
+      "exp_utility": 927.12342859375,
+      "exp_utilization": 0.8375734694010417,
+      "exp_overtime": 0.0,
+      "exp_idle": 1.9491183671875,
+      "p_overtime": 0.0,
+      "exp_turnaway": 0.0,
+      "real_utility": 932.578125,
+      "real_utilization": 0.8408203125,
+      "real_overtime": 0.0,
+      "real_idle": 1.91015625
+    },
+    {
+      "policy": "flat_rule",
+      "sessions": 256,
+      "mean_extra": 2.0,
+      "exp_utility": 1105.545626009699,
+      "exp_utilization": 0.9489684243133197,
+      "exp_overtime": 0.4360663418339134,
+      "exp_idle": 0.6123789082401634,
+      "p_overtime": 0.3393274673892794,
+      "exp_turnaway": 0.0,
+      "real_utility": 1109.53125,
+      "real_utilization": 0.9514973958333334,
+      "real_overtime": 0.44921875,
+      "real_idle": 0.58203125
+    },
+    {
+      "policy": "model_optimizer",
+      "sessions": 256,
+      "mean_extra": 3.34375,
+      "exp_utility": 1148.1539124187009,
+      "exp_utilization": 0.9855412883848564,
+      "exp_overtime": 1.2547461803751947,
+      "exp_idle": 0.17350453938172242,
+      "p_overtime": 0.6922180141579921,
+      "exp_turnaway": 0.016403523069027693,
+      "real_utility": 1142.6171875,
+      "real_utilization": 0.9827473958333334,
+      "real_overtime": 1.33203125,
+      "real_idle": 0.20703125
+    },
+    {
+      "policy": "oracle_optimizer",
+      "sessions": 256,
+      "mean_extra": 3.34765625,
+      "exp_utility": 1149.0792627134751,
+      "exp_utilization": 0.9860011086779216,
+      "exp_overtime": 1.2566192459634296,
+      "exp_idle": 0.16798669586494172,
+      "p_overtime": 0.6953313812764377,
+      "exp_turnaway": 0.015134766307762176,
+      "real_utility": 1142.734375,
+      "real_utilization": 0.9830729166666666,
+      "real_overtime": 1.32421875,
+      "real_idle": 0.203125
+    }
+  ],
+  "frontier": [
+    {
+      "overtime_cost": 0.0,
+      "exp_utilization": 0.9969816327241222,
+      "exp_overtime": 2.1987673405301495,
+      "mean_extra": 4.93359375
+    },
+    {
+      "overtime_cost": 20.0,
+      "exp_utilization": 0.9962780255900143,
+      "exp_overtime": 2.091057895127607,
+      "mean_extra": 4.71484375
+    },
+    {
+      "overtime_cost": 50.0,
+      "exp_utilization": 0.9949155527399232,
+      "exp_overtime": 1.9297091025812234,
+      "mean_extra": 4.41015625
+    },
+    {
+      "overtime_cost": 80.0,
+      "exp_utilization": 0.9928141245757894,
+      "exp_overtime": 1.7236290730483435,
+      "mean_extra": 4.0625
+    },
+    {
+      "overtime_cost": 110.0,
+      "exp_utilization": 0.9874937897330391,
+      "exp_overtime": 1.3481086816082744,
+      "mean_extra": 3.48828125
+    },
+    {
+      "overtime_cost": 120.0,
+      "exp_utilization": 0.9855412883848564,
+      "exp_overtime": 1.2547461803751947,
+      "mean_extra": 3.34375
+    },
+    {
+      "overtime_cost": 150.0,
+      "exp_utilization": 0.9766173829333632,
+      "exp_overtime": 0.9117646574852316,
+      "mean_extra": 2.82421875
+    },
+    {
+      "overtime_cost": 220.0,
+      "exp_utilization": 0.9573446779948763,
+      "exp_overtime": 0.5008229136839157,
+      "mean_extra": 2.10546875
+    },
+    {
+      "overtime_cost": 320.0,
+      "exp_utilization": 0.9323775646774662,
+      "exp_overtime": 0.24622136058915509,
+      "mean_extra": 1.49609375
+    },
+    {
+      "overtime_cost": 500.0,
+      "exp_utilization": 0.9146943295115669,
+      "exp_overtime": 0.1435959560174464,
+      "mean_extra": 1.15234375
+    }
+  ],
+  "flat_points": [
+    {
+      "flat_extra": 0,
+      "exp_utilization": 0.8375734694010417,
+      "exp_overtime": 0.0
+    },
+    {
+      "flat_extra": 1,
+      "exp_utilization": 0.9024453982730254,
+      "exp_overtime": 0.10891135744244562
+    },
+    {
+      "flat_extra": 2,
+      "exp_utilization": 0.9489684243133197,
+      "exp_overtime": 0.4360663418339134
+    },
+    {
+      "flat_extra": 3,
+      "exp_utilization": 0.9765711620123098,
+      "exp_overtime": 0.9917297003835328
+    },
+    {
+      "flat_extra": 4,
+      "exp_utilization": 0.9903679227642367,
+      "exp_overtime": 1.6336338233022547
+    }
+  ],
+  "reminders": [
+    {
+      "budget_per_group": 0,
+      "policy": "none",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 0,
+      "policy": "random",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 0,
+      "policy": "top_risk",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 0,
+      "policy": "top_uplift",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 0,
+      "policy": "oracle_uplift",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 2,
+      "policy": "none",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 2,
+      "policy": "random",
+      "calls": 256,
+      "expected_noshows": 585.6731589999999,
+      "noshows_prevented": 14.912397000000055,
+      "prevented_per_100_calls": 5.825155078125022
+    },
+    {
+      "budget_per_group": 2,
+      "policy": "top_risk",
+      "calls": 256,
+      "expected_noshows": 552.9838439999999,
+      "noshows_prevented": 47.601712000000134,
+      "prevented_per_100_calls": 18.594418750000052
+    },
+    {
+      "budget_per_group": 2,
+      "policy": "top_uplift",
+      "calls": 256,
+      "expected_noshows": 549.827334,
+      "noshows_prevented": 50.758222000000046,
+      "prevented_per_100_calls": 19.827430468750016
+    },
+    {
+      "budget_per_group": 2,
+      "policy": "oracle_uplift",
+      "calls": 256,
+      "expected_noshows": 549.203756,
+      "noshows_prevented": 51.3818,
+      "prevented_per_100_calls": 20.071015625
+    },
+    {
+      "budget_per_group": 4,
+      "policy": "none",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 4,
+      "policy": "random",
+      "calls": 512,
+      "expected_noshows": 566.488329,
+      "noshows_prevented": 34.097226999999975,
+      "prevented_per_100_calls": 6.659614648437495
+    },
+    {
+      "budget_per_group": 4,
+      "policy": "top_risk",
+      "calls": 512,
+      "expected_noshows": 518.888919,
+      "noshows_prevented": 81.69663700000001,
+      "prevented_per_100_calls": 15.956374414062502
+    },
+    {
+      "budget_per_group": 4,
+      "policy": "top_uplift",
+      "calls": 512,
+      "expected_noshows": 514.545534,
+      "noshows_prevented": 86.04002200000002,
+      "prevented_per_100_calls": 16.804691796875005
+    },
+    {
+      "budget_per_group": 4,
+      "policy": "oracle_uplift",
+      "calls": 512,
+      "expected_noshows": 513.300926,
+      "noshows_prevented": 87.28462999999999,
+      "prevented_per_100_calls": 17.047779296875
+    },
+    {
+      "budget_per_group": 6,
+      "policy": "none",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 6,
+      "policy": "random",
+      "calls": 768,
+      "expected_noshows": 549.33427,
+      "noshows_prevented": 51.25128600000005,
+      "prevented_per_100_calls": 6.673344531250007
+    },
+    {
+      "budget_per_group": 6,
+      "policy": "top_risk",
+      "calls": 768,
+      "expected_noshows": 491.809196,
+      "noshows_prevented": 108.77636000000001,
+      "prevented_per_100_calls": 14.163588541666668
+    },
+    {
+      "budget_per_group": 6,
+      "policy": "top_uplift",
+      "calls": 768,
+      "expected_noshows": 486.709688,
+      "noshows_prevented": 113.87586799999997,
+      "prevented_per_100_calls": 14.827586979166663
+    },
+    {
+      "budget_per_group": 6,
+      "policy": "oracle_uplift",
+      "calls": 768,
+      "expected_noshows": 485.022325,
+      "noshows_prevented": 115.56323099999997,
+      "prevented_per_100_calls": 15.047295703124997
+    },
+    {
+      "budget_per_group": 8,
+      "policy": "none",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 8,
+      "policy": "random",
+      "calls": 1024,
+      "expected_noshows": 531.2694620000001,
+      "noshows_prevented": 69.31609399999991,
+      "prevented_per_100_calls": 6.7691498046874905
+    },
+    {
+      "budget_per_group": 8,
+      "policy": "top_risk",
+      "calls": 1024,
+      "expected_noshows": 470.282664,
+      "noshows_prevented": 130.30289199999999,
+      "prevented_per_100_calls": 12.724891796875
+    },
+    {
+      "budget_per_group": 8,
+      "policy": "top_uplift",
+      "calls": 1024,
+      "expected_noshows": 463.817762,
+      "noshows_prevented": 136.76779399999998,
+      "prevented_per_100_calls": 13.356229882812498
+    },
+    {
+      "budget_per_group": 8,
+      "policy": "oracle_uplift",
+      "calls": 1024,
+      "expected_noshows": 462.10711299999997,
+      "noshows_prevented": 138.47844300000003,
+      "prevented_per_100_calls": 13.523285449218752
+    },
+    {
+      "budget_per_group": 12,
+      "policy": "none",
+      "calls": 0,
+      "expected_noshows": 600.585556,
+      "noshows_prevented": 0.0,
+      "prevented_per_100_calls": 0.0
+    },
+    {
+      "budget_per_group": 12,
+      "policy": "random",
+      "calls": 1536,
+      "expected_noshows": 501.047479,
+      "noshows_prevented": 99.53807699999999,
+      "prevented_per_100_calls": 6.4803435546875
+    },
+    {
+      "budget_per_group": 12,
+      "policy": "top_risk",
+      "calls": 1536,
+      "expected_noshows": 438.219792,
+      "noshows_prevented": 162.365764,
+      "prevented_per_100_calls": 10.570687760416668
+    },
+    {
+      "budget_per_group": 12,
+      "policy": "top_uplift",
+      "calls": 1536,
+      "expected_noshows": 429.69750999999997,
+      "noshows_prevented": 170.88804600000003,
+      "prevented_per_100_calls": 11.125523828125003
+    },
+    {
+      "budget_per_group": 12,
+      "policy": "oracle_uplift",
+      "calls": 1536,
+      "expected_noshows": 428.406157,
+      "noshows_prevented": 172.179399,
+      "prevented_per_100_calls": 11.209596289062498
+    }
+  ],
+  "worked_example": {
+    "session_id": "NOR-2026-05-21-AM",
+    "best_extra": 4,
+    "table": [
+      {
+        "expected_arrivals": 9.7708,
+        "expected_utility": 887.9089,
+        "expected_overtime": 0.0,
+        "expected_idle": 2.2292,
+        "p_overtime": 0.0,
+        "expected_turnaway": 0.0,
+        "extra": 0
+      },
+      {
+        "expected_arrivals": 10.7088,
+        "expected_utility": 1007.8617,
+        "expected_overtime": 0.0711,
+        "expected_idle": 1.3623,
+        "p_overtime": 0.0711,
+        "expected_turnaway": 0.0,
+        "extra": 1
+      },
+      {
+        "expected_arrivals": 11.6383,
+        "expected_utility": 1094.573,
+        "expected_overtime": 0.3424,
+        "expected_idle": 0.7041,
+        "p_overtime": 0.2764,
+        "expected_turnaway": 0.0,
+        "extra": 2
+      },
+      {
+        "expected_arrivals": 12.5555,
+        "expected_utility": 1139.3872,
+        "expected_overtime": 0.8649,
+        "expected_idle": 0.3094,
+        "p_overtime": 0.5453,
+        "expected_turnaway": 0.0,
+        "extra": 3
+      },
+      {
+        "expected_arrivals": 13.4683,
+        "expected_utility": 1144.7715,
+        "expected_overtime": 1.5297,
+        "expected_idle": 0.1167,
+        "p_overtime": 0.7676,
+        "expected_turnaway": 0.0553,
+        "extra": 4
+      },
+      {
+        "expected_arrivals": 14.3797,
+        "expected_utility": 1110.4422,
+        "expected_overtime": 2.1425,
+        "expected_idle": 0.0384,
+        "p_overtime": 0.9011,
+        "expected_turnaway": 0.2756,
+        "extra": 5
+      },
+      {
+        "expected_arrivals": 15.2578,
+        "expected_utility": 1040.4875,
+        "expected_overtime": 2.5592,
+        "expected_idle": 0.0122,
+        "p_overtime": 0.9617,
+        "expected_turnaway": 0.7108,
+        "extra": 6
+      }
+    ]
+  }
+}
